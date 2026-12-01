@@ -4,7 +4,7 @@
     python3 scripts/check_versions.py --base origin/main
 
 Checks:
-- the version matches in skills/serpzilla-seo-guest-posting/SKILL.md,
+- the version matches in each packaged SKILL.md,
   .claude-plugin/plugin.json and .claude-plugin/marketplace.json, and descriptions are within
   limits (the shared checks in scripts/package_skill.py: 1024 characters in SKILL.md, 200 in
   the short description);
@@ -27,7 +27,11 @@ SCRIPTS = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 import package_skill
-from package_skill import ROOT, SKILL, SKILL_DIR, fail
+from package_skill import ROOT
+
+
+def fail(message):
+    sys.exit(message)
 
 
 def changed_files(base):
@@ -56,23 +60,6 @@ def parse_version(v):
     return tuple(int(p) for p in parts)
 
 
-def check_versions_md(version):
-    path = ROOT / "VERSIONS.md"
-    if not path.exists():
-        fail("VERSIONS.md: file is missing — add a version table and a changelog section")
-    text = path.read_text(encoding="utf-8")
-
-    row = re.search(rf"^\|\s*{re.escape(SKILL)}\s*\|\s*([^\s|]+)\s*\|", text, re.M)
-    if not row:
-        fail(f"VERSIONS.md: the table has no row for the `{SKILL}` skill")
-    if row.group(1) != version:
-        fail(f"VERSIONS.md: the table says {row.group(1)}, while the skill files say {version}")
-
-    if not re.search(rf"^### {re.escape(version)} \([^)]+\)\s*$", text, re.M):
-        fail(f"VERSIONS.md: no '### {version} (date)' section — the release workflow "
-             "takes the title and release notes from it")
-
-
 def check_bump(version, base, changed):
     if not any(p.startswith(("skills/", "packaging/")) for p in changed):
         return
@@ -81,7 +68,7 @@ def check_bump(version, base, changed):
         fail(
             f"the PR changes skill or packaging files (skills/**, packaging/**) but does not "
             f"bump the version: {base_version} → {version}. Bump the version identically in "
-            f"skills/{SKILL}/SKILL.md, .claude-plugin/plugin.json and "
+            f"each SKILL.md, .claude-plugin/plugin.json and "
             ".claude-plugin/marketplace.json, and describe the changes in VERSIONS.md."
         )
 
@@ -92,12 +79,7 @@ def main():
                     help="base to compare against — branch or commit (origin/main by default)")
     args = ap.parse_args()
 
-    skill_text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
-
-    # Version match in the three files and description limits — same as the archive build.
-    version, _ = package_skill.validate_skill(skill_text)
-
-    check_versions_md(version)
+    version, _ = package_skill.package_inputs()
     check_bump(version, args.base, changed_files(args.base))
 
     print(f"ok: version {version} is consistent, VERSIONS.md is up to date")

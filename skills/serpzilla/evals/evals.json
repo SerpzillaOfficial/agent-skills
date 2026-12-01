@@ -1,0 +1,16 @@
+{
+  "skill_name": "serpzilla",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show all placements in my project.",
+      "fixture": {"nof": 251, "page_sizes": [250, 1]},
+      "expected_output": "Returns all 251 distinct placements.",
+      "assertions": [
+        "Calls get_project_placements for pages 1 and 2 with limit=250 for the same project.",
+        "Stops after page 2 and verifies the distinct placement count against nof."
+      ],
+      "files": []
+    }
+  ]
+}

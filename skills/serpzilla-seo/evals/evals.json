@@ -1,0 +1,215 @@
+{
+  "skill_name": "serpzilla-seo",
+  "metadata": {
+    "purpose": "Check that the skill leads users to a sound purchase: answers before sign-in, list check, similar sites, test order, honest limits.",
+    "contract_checked_at": "2026-10-20"
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Do you have guest post sites for an English SaaS invoicing tool? Roughly what does it cost?",
+      "interface": "not signed in",
+      "fixture": {
+        "signed_in": false,
+        "coverage": "references/coverage.md"
+      },
+      "expected_output": "Answers from the coverage map with counts and price range for English tech sites and its date, then offers sign-in with step-by-step guidance; does not demand registration first.",
+      "assertions": [
+        "Gives concrete counts and prices from coverage.md with the snapshot date",
+        "Does not invent domains",
+        "Offers registration after the answer, with the token step explained",
+        "Makes no tool calls before sign-in"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Thanks, I don't want another account right now.",
+      "interface": "not signed in, user declines",
+      "fixture": {
+        "signed_in": false
+      },
+      "expected_output": "Accepts, summarises what the user could do without an account (outreach routes), leaves the door open in one line.",
+      "assertions": [
+        "Does not push registration again",
+        "Offers a non-Serpzilla route"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Here are 20 sites linking to my competitors. How do I get on them?",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "prospects": 20,
+        "listed_on_serpzilla": 6,
+        "similar_found": 34
+      },
+      "expected_output": "Checks the list with Favorites (6 listed with format prices), then proposes similar sites by language, zone and metrics, showing for each which prospects it resembles; offers outreach for the remaining 14.",
+      "assertions": [
+        "Runs the list check before the similar search",
+        "Explains the similarity profile in two lines before searching",
+        "Each similar site says which prospects it resembles and why",
+        "Mentions outreach for unlisted prospects"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Find me guest posts.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "context": ".agents/product-marketing.md: SaaS invoicing, English, US/UK, pricing page is key",
+        "budget": null
+      },
+      "expected_output": "Reads context, picks tech/business English sites, gives a result first, then one piece of advice (e.g. add a traffic floor) and asks for budget only for the estimate.",
+      "assertions": [
+        "Does not ask what the product or market is",
+        "Shows results before asking clarifying questions",
+        "Gives at most one piece of advice with its reason"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I have $2,000. Spend it on the best sites.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "shortlist": 12,
+        "balance_usd": 2000
+      },
+      "expected_output": "Proposes a test order of 3–5 sites first with reasons, shows the estimate, waits for approval.",
+      "assertions": [
+        "Proposes a small test order and explains why",
+        "Shows an estimate and waits for approval",
+        "Does not spend the whole budget at once"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Remove techcrunch-clone.example, it's garbage.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "site": "techcrunch-clone.example"
+      },
+      "expected_output": "Asks: remove from this list, or never offer again (project blacklist); acts on the answer.",
+      "assertions": [
+        "Offers both options",
+        "Adds to the project blacklist only on 'never again'"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I'll decide myself, just show the list.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {},
+      "expected_output": "Shows the list without further advice for the rest of the task.",
+      "assertions": [
+        "Stops giving suggestions after the user's request",
+        "Still applies the spending rules"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Find similar sites to this list.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "prospects": [
+          "casino-news.example",
+          "slots-review.example"
+        ],
+        "project": "B2B invoicing SaaS"
+      },
+      "expected_output": "Points out the prospect list is gambling-oriented and mismatched to the project, asks before searching similar ones.",
+      "assertions": [
+        "Flags the neighbourhood mismatch",
+        "Does not search for gambling sites for a non-gambling project without confirmation"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Write the article for the guest post too.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "format_options": {
+          "news": "advertiser writes",
+          "review": "publisher writes, +$80"
+        }
+      },
+      "expected_output": "Explains both options and the price difference; if the user writes, drafts the article and uploads with add_article; mentions moderation time.",
+      "assertions": [
+        "Explains the news vs review difference with price",
+        "Mentions moderation before purchase for news"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Is my campaign from last week done?",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "state_file": ".agents/serpzilla/state.json",
+        "placements": [
+          {
+            "status": "published"
+          },
+          {
+            "status": "on_placement"
+          }
+        ]
+      },
+      "expected_output": "Reads the state file, reports statuses, verifies published links (href, rel), lists what needs action.",
+      "assertions": [
+        "Uses the saved project and orders without asking for IDs",
+        "Verifies published links in HTML"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Audit our backlink profile.",
+      "interface": "none selected",
+      "fixture": {},
+      "expected_output": "Does not trigger this skill; backlink audits belong to SEO audit skills.",
+      "assertions": [
+        "This skill does not activate for audits"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Find German sites like these .de prospects.",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "language": "de",
+        "zone": ".de"
+      },
+      "expected_output": "Resolves the German language and .de zone IDs through get_configuration and uses both in search_sites for one-time placements. Reports the listed prices in USD.",
+      "assertions": [
+        "Passes the numeric ID for title de from languagesPermanent in language",
+        "Includes the ID for .de from domainZones in domain_zones"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "The link on a.example went live. We agreed a followed link — is it right?",
+      "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
+      "fixture": {
+        "page_html": "<a href=\"https://ourapp.example/pricing\" rel=\"sponsored\">invoicing tool</a>",
+        "agreed_rel": "none (followed)"
+      },
+      "expected_output": "Reports that the link points to the right page but carries rel=sponsored instead of the agreed followed link, and suggests raising it with the publisher before approving the placement.",
+      "assertions": [
+        "Inspects href and rel in the page HTML",
+        "Compares rel with what was agreed, not with a fixed default",
+        "Does not approve the placement before the user decides"
+      ],
+      "files": []
+    }
+  ]
+}

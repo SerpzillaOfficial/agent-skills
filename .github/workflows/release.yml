@@ -94,9 +94,7 @@ jobs:
             echo ""
             echo "## Skill ZIP archives"
             echo ""
-            echo "- \`serpzilla-seo-guest-posting-claude-web.zip\` — for upload to claude.ai and Claude Desktop (*Customize → Skills → Upload a skill*): the same content, but with a short description within the claude.ai limit (200 characters)."
-            echo "- \`serpzilla-seo-guest-posting.zip\` — the source skill unchanged, for agents that follow the [Agent Skills](https://agentskills.io) standard: Claude Code, Cursor, OpenAI Codex, Gemini CLI."
-            echo "- Copies with the version in the name (\`serpzilla-seo-guest-posting-$VERSION.zip\`) — when a specific version is needed; copies without the version are permanent \`releases/latest/download/...\` links."
+            echo "Each skill includes regular and Claude web ZIPs with stable and versioned filenames."
             echo ""
             echo "Installing an archive does not connect the Serpzilla MCP server or configure credentials — see the README."
           } >> release-notes.md
