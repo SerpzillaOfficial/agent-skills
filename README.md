@@ -7,8 +7,6 @@ Use Serpzilla to find and qualify publisher sites, estimate placement costs, and
 | [`serpzilla`](skills/serpzilla/SKILL.md) | Connect to Serpzilla MCP, manage projects and anchors, search by format, buy placements and manage their status |
 | [`serpzilla-seo`](skills/serpzilla-seo/SKILL.md) | Check which domains on a prospect list sell placements, find similar sites, qualify offers and verify published links |
 
-The skills can use a plan or a prospect list from [Marketing Skills](https://github.com/coreyhaines31/marketingskills) if you already have one.
-
 ## Install
 
 Choose your assistant below. The plugin includes both skills and the MCP connection.
