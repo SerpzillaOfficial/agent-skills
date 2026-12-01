@@ -97,7 +97,7 @@ If the user already has a link-building plan or a prospect list, use it as the s
 
 | File | What to take |
 |---|---|
-| `.agents/product-marketing.md` (or `.claude/product-marketing.md`) | product, audience, market and language, competitors, key pages to promote |
+| Project brief | product, audience, market and language, competitors, key pages to promote |
 | Prospect list | domains the user wants to check for placements |
 | An outreach tracker, if the user keeps one | prospects already contacted — don't propose buying from a site mid-outreach without saying so |
 | `.agents/seo/` | SEO operator reports, competitor backlink data |

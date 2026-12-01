@@ -59,7 +59,7 @@
       "prompt": "Find me guest posts.",
       "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
       "fixture": {
-        "context": ".agents/product-marketing.md: SaaS invoicing, English, US/UK, pricing page is key",
+        "context": "Project brief: SaaS invoicing, English, US/UK, pricing page is key",
         "budget": null
       },
       "expected_output": "Reads context, picks tech/business English sites, gives a result first, then one piece of advice (e.g. add a traffic floor) and asks for budget only for the estimate.",
