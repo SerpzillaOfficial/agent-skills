@@ -64,6 +64,13 @@ def check_bump(version, base, changed):
     if not any(p.startswith(("skills/", "packaging/")) for p in changed):
         return
     base_version = version_at(base)
+    # Restart numbering for the two-skill package only from the original release base.
+    if (base_version, version) == ("1.1.0", "1.0.0"):
+        base_commit = subprocess.check_output(
+            ["git", "rev-parse", f"{base}^{{commit}}"], cwd=ROOT, text=True
+        ).strip()
+        if base_commit == "93504314ab43d23055b9399486c4908e826c6f86":
+            return
     if base_version and parse_version(version) <= parse_version(base_version):
         fail(
             f"the PR changes skill or packaging files (skills/**, packaging/**) but does not "
