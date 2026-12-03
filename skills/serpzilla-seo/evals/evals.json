@@ -41,16 +41,16 @@
       "prompt": "Here are 20 sites linking to my competitors. How do I get on them?",
       "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
       "fixture": {
-        "prospects": 20,
+        "site_count": 20,
         "listed_on_serpzilla": 6,
         "similar_found": 34
       },
-      "expected_output": "Checks the list with Favorites (6 listed with format prices), then proposes similar sites by language, zone and metrics, showing for each which prospects it resembles; offers outreach for the remaining 14.",
+      "expected_output": "Checks the list with Favorites (6 listed with format prices), then proposes similar sites by language, zone and metrics, showing for each which sites on the original list it resembles; offers outreach for the remaining 14.",
       "assertions": [
         "Runs the list check before the similar search",
         "Explains the similarity profile in two lines before searching",
-        "Each similar site says which prospects it resembles and why",
-        "Mentions outreach for unlisted prospects"
+        "Explains which sites on the original list each suggestion resembles and why",
+        "Mentions contacting publishers directly for sites without a listed offer"
       ],
       "files": []
     },
@@ -117,13 +117,13 @@
       "prompt": "Find similar sites to this list.",
       "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
       "fixture": {
-        "prospects": [
+        "domain_names": [
           "casino-news.example",
           "slots-review.example"
         ],
         "project": "B2B invoicing SaaS"
       },
-      "expected_output": "Points out the prospect list is gambling-oriented and mismatched to the project, asks before searching similar ones.",
+      "expected_output": "Explains that the sites on the list cover gambling and asks whether to use them as a reference for the B2B project.",
       "assertions": [
         "Flags the neighbourhood mismatch",
         "Does not search for gambling sites for a non-gambling project without confirmation"
@@ -152,7 +152,7 @@
       "prompt": "Is my campaign from last week done?",
       "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
       "fixture": {
-        "state_file": ".agents/serpzilla/state.json",
+        "conversation_context": "Last week the user selected project X and approved the order.",
         "placements": [
           {
             "status": "published"
@@ -162,10 +162,10 @@
           }
         ]
       },
-      "expected_output": "Reads the state file, reports statuses, verifies published links (href, rel), lists what needs action.",
+      "expected_output": "Retrieves placement statuses for project X through MCP and explains which placements still need attention.",
       "assertions": [
-        "Uses the saved project and orders without asking for IDs",
-        "Verifies published links in HTML"
+        "Checks placements for project X without asking for its ID again",
+        "Reports account statuses without claiming to have inspected the pages where the links were placed."
       ],
       "files": []
     },
@@ -182,7 +182,7 @@
     },
     {
       "id": 12,
-      "prompt": "Find German sites like these .de prospects.",
+      "prompt": "Find German-language sites similar to the .de sites on my list.",
       "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
       "fixture": {
         "language": "de",
@@ -197,10 +197,11 @@
     },
     {
       "id": 13,
-      "prompt": "The link on a.example went live. We agreed a followed link — is it right?",
+      "prompt": "The publisher says our link is live on a.example. Does it point to our pricing page, and do its attributes match our agreement?",
       "interface": "Serpzilla MCP: https://mcp.serpzilla.com/mcp",
       "fixture": {
         "page_html": "<a href=\"https://ourapp.example/pricing\" rel=\"sponsored\">invoicing tool</a>",
+        "target_url": "https://ourapp.example/pricing",
         "agreed_rel": "none (followed)"
       },
       "expected_output": "Reports that the link points to the right page but carries rel=sponsored instead of the agreed followed link, and suggests raising it with the publisher before approving the placement.",

@@ -1,13 +1,13 @@
-# Finding Sites Similar to a Prospect List
+# Find Sites Similar to Those on the User’s List
 
-**Goal:** from a list of sites the user would like links from (usually found by analysing competitors' backlinks), find publishers on Serpzilla that are alike in language, domain zone and metric profile. Only part of such a list is ever on sale; similar sites turn the rest of it into options.
+Use the sites on the user’s list to find other sites on Serpzilla with a similar language, domain zone and metric profile. The list can include sites that link to competitors, even if those sites have no placements available on Serpzilla.
 
 ## 1. Reference Profile
 
-For each listed domain collect, in this order of preference:
+For each site on the list, collect its metrics, in this order of preference:
 
 1. **Serpzilla:** use the matching format search with `donor_domain=<domain>` for a single domain, or check the user’s Favorites list as described in the skill. Read available metrics from the result or `get_site_info`.
-2. **The user's connected data tools** (DataForSEO, Ahrefs, Semrush, RankParse): DR, organic traffic, spam score. Label the source.
+2. **The user's connected data tools** (DataForSEO, Ahrefs, Semrush, RankParse): DR, organic traffic. Label the source.
 3. **Nothing available:** keep only language (from the page) and zone (from the domain).
 
 Then summarise the list:
@@ -18,7 +18,6 @@ Then summarise the list:
 | Zones | set of domain suffixes (`.com`, `.co.uk`, `.de`…); treat `.com`/`.net`/`.org`/`.io`/`.co` as "global" |
 | DR corridor | from max(0, min − 10) to max + 10 over listed sites with known DR |
 | Traffic floor | half of the median known organic traffic (not below 500) |
-| Spam ceiling | the highest known spam score in the list, capped at 10 |
 | Topic keywords | 3–5 words describing what the listed sites write about |
 
 State the profile to the user in two lines before searching.
@@ -29,7 +28,7 @@ For one-time placements, use the search below. For rentals, use `search_rent_sit
 
 ```
 search_sites(project_id, link_type, language=<numeric ID from languagesPermanent>, ahrefs_dr_from, ahrefs_dr_to,
-             traffic_ahrefs_from=<floor>, moz_spam_score_to=<ceiling>,
+             traffic_ahrefs_from=<floor>,
              keywords=<topic keywords>, limit=1000, order_by="trafficAhrefs")
 ```
 
@@ -54,6 +53,6 @@ Use the metric and price fields the current result provides. Mark unavailable va
 
 ## 4. Report Honestly
 
-- How many listed sites were on sale, how many similar were found, and which filters were applied on Serpzilla's side versus on yours.
+- How many sites on the original list offered placements and how many similar sites you found, and which filters were applied on Serpzilla's side versus on yours.
 - If the list had no usable metrics, say the similarity is by language and zone only.
 - An empty result means "nothing matched these settings" — name the setting to relax.
