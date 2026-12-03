@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.agents/*
+!.agents/plugins/
+.agents/plugins/*
+!.agents/plugins/marketplace.json
+
+dist/

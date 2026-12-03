@@ -1,0 +1,14 @@
+{
+  "name": "serpzilla",
+  "description": "Use Serpzilla MCP to check prospect lists, find publishers, buy placements with approval, and manage links.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Serpzilla LTD",
+    "url": "https://serpzilla.com"
+  },
+  "homepage": "https://serpzilla.com",
+  "repository": "https://github.com/SerpzillaOfficial/agent-skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "privacyPolicyUrl": "https://passport.serpzilla.com/doc/privacy"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "serpzilla",
+  "owner": {
+    "name": "Serpzilla LTD",
+    "url": "https://serpzilla.com"
+  },
+  "metadata": {
+    "description": "Serpzilla link marketplace skills for AI agents"
+  },
+  "plugins": [
+    {
+      "name": "serpzilla",
+      "description": "Use Serpzilla MCP to check prospect lists, find publishers, buy placements with approval, and manage links.",
+      "source": "./",
+      "version": "1.0.0",
+      "homepage": "https://github.com/SerpzillaOfficial/agent-skills"
+    }
+  ]
+}
